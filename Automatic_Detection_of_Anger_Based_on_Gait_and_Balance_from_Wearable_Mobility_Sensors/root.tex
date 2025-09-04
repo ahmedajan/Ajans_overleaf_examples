@@ -1,0 +1,252 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%2345678901234567890123456789012345678901234567890123456789012345678901234567890
+%        1         2         3         4         5         6         7         8
+
+\documentclass[letterpaper, 10 pt, conference]{ieeeconf}  % Comment this line out if you need a4paper
+
+%\documentclass[a4paper, 10pt, conference]{ieeeconf}      % Use this line for a4 paper
+
+\IEEEoverridecommandlockouts                              % This command is only needed if 
+                                                          % you want to use the \thanks command
+
+\overrideIEEEmargins                                      % Needed to meet printer requirements.
+
+%In case you encounter the following error:
+%Error 1010 The PDF file may be corrupt (unable to open PDF file) OR
+%Error 1000 An error occurred while parsing a contents stream. Unable to analyze the PDF file.
+%This is a known problem with pdfLaTeX conversion filter. The file cannot be opened with acrobat reader
+%Please use one of the alternatives below to circumvent this error by uncommenting one or the other
+%\pdfobjcompresslevel=0
+%\pdfminorversion=4
+
+% See the \addtolength command later in the file to balance the column lengths
+% on the last page of the document
+
+% The following packages can be found on http:\\www.ctan.org
+%\usepackage{graphics} % for pdf, bitmapped graphics files
+%\usepackage{epsfig} % for postscript graphics files
+%\usepackage{mathptmx} % assumes new font selection scheme installed
+%\usepackage{times} % assumes new font selection scheme installed
+%\usepackage{amsmath} % assumes amsmath package installed
+%\usepackage{amssymb}  % assumes amsmath package installed
+
+\title{\LARGE \bf
+Automatic Detection of Anger Based on Gait and Balance from Wearable Mobility Sensors
+}
+
+
+\author{Ajan Ahmed$^{1}$,
+Stephen Crowell$^{2}$, Ali Boolani$^{3}$, and Masudul H. Imtiaz$^{1}$% <-this % stops a space
+%\thanks{*This work was not supported by any organization}% <-this % stops a space
+\thanks{$^{1}$Ajan Ahmed, Masudul H. Imtiaz is with Dept of Electrical and Computer Engineering, Clarkson University, Potsdam, NY, USA. {\tt\small aahmed@clarkson.edu}, 
+        {\tt\small mimtiaz@clarkson.edu}}%
+\thanks{$^{2}$Stephen Crowell is with the Dept. of Computer Science,
+        Clarkson University, Potsdam, NY 13699, USA.
+        {\tt\small crowels@clarkson.edu}}%
+\thanks{$^{3}$Ali Boolani is with Oklahoma State University, Stillwater, Oklahoma, USA.
+        {\tt\small ali.boolani@okstate.edu}}%     
+}
+\usepackage{tabularx} % Add this in the preamble
+\usepackage{array}
+\usepackage{comment}
+\usepackage{graphicx}
+\usepackage{cite}
+\usepackage{multirow} 
+\begin{document}
+
+
+
+\maketitle
+\thispagestyle{empty}
+\pagestyle{empty}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{abstract}
+
+Anger affects muscle tension, cognitive performance, and overall well-being. Gait and balance are possible indicators of many emotional states. Computer models can be used to study their relationship with anger. This project intends to construct Machine Learning (ML) algorithms that can identify anger from gait and balance data, improving our understanding of anger's physical manifestations. One hundred seven participants completed the Profile of Mood Survey-Short Form (POMS-SF) to assess anger. Afterward, participants performed a modified Clinical Test for Sensory Interaction on Balance (mCTSIB) and a two-minute walk on a 6m track wearing APDM mobility sensors. The collected data were utilized to optimize and train various ML models using decreased feature sets. To validate the models, an ANCOVA was performed to account for age, height, and weight. A support vector classifier using the top five features effectively classified people by anger with 85.3\% accuracy, demonstrating the potential of gait and balance data to determine emotional states. This study shows that gait and balance metrics can identify anger, opening new paths for physical and mental health interventions. 
+
+\indent \textit{Clinical relevance}— By identifying anger, gait balance metrics can effectively indicate emotional states and pave the way for novel physical and mental health interventions.
+\end{abstract}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{INTRODUCTION}
+Gait, the pattern of walking, is closely linked to an individual's emotional state, including anger. Anger triggers physiological changes that impact muscle tension, coordination, and energy use, affecting gait characteristics such as speed and stride length. This connection highlights the potential of gait analysis as a non-invasive method to assess emotional states and underscores the importance of considering emotional health in physical therapy \cite{randhavane2024, xu2024, stark2022}.
+
+Anger also has significant effects on mental health, leading to anxiety, depression, and stress, and it impacts physical health by altering neuromuscular coordination and gait \cite{bras2024, kaura2024,kim2019}. Chronic anger can result in more rigid or aggressive gait patterns, further linking emotional and physical health \cite{stark2022, li2021}. Therefore, holistic health interventions that address emotional and physical aspects are critical \cite{kadry2022,zhao2020}.
+
+Integrating machine learning (ML) with gait analysis offers significant opportunities for detecting emotions like anger. Previous studies have used ML to analyze gait and predict emotions with varying accuracy \cite{randhavane2024,xu2024,liu2022}. Incorporating balance data alongside gait analysis could improve the accuracy and robustness of these models, enhancing the identification of emotional states \cite{stark2022, kadry2022,chen2021}.
+
+This work advances emotion identification using physical movement analysis by focusing on anger's subtle gait and balance features. This study is the first to specifically target anger, unlike Kadry et al. and Stark et al., which studied energy, weariness, and anxiety. While energy and weariness are physical states and anxiety is a specific emotional state, anger poses unique physical movement obstacles. Previous studies have shown that ML can successfully assess gait features \cite{khera2020,slijepcevic2020,potluri2019}. These studies emphasized deep learning for emotion identification or did not analyze balance factors. This paper expands on Stark et al. by including gait analysis and emphasizing balance as a key component for detecting emotional states, filling a gap in emotion detection research.
+
+Gait and balance studies benefit from this paper's novel identification of anger, a complex emotion. This powerful tool detects anger-related gait and balance changes. This expands clinical and therapeutic uses of emotion detection and opens new avenues for studying how emotions affect movement. This study fills the gap in emotion-specific analysis, particularly for anger, and sets a precedent for future studies to use gait and balance data to study more emotions, potentially leading to more personalized and effective emotional disturbance interventions.
+
+In summary, this study used gait and balance analysis to detect anger using ML. The aims were to (i) identify anger, (ii) distinguish mild, moderate, and high anger intensities, and (iii) classify people by anger levels and bodily manifestations during walking.
+
+
+\section{METHODOLOGY}
+
+
+The dataset used in this study was collected by Dr. Boolani and his team in previous research that he had conducted, namely, ``Identifying Individuals Who Currently Report Feelings of
+Anxiety Using Walking Gait and Quiet Balance: An Exploratory
+Study Using Machine Learning''\cite{stark2022} and using measurements of walk and balance tests from the tri-axial accelerometer, magnetometer, and gyroscope sensors from this dataset, we computed gait data. Anger was not induced artificially. Participants completed the Profile of Mood States-Short Form (POMS-SF), a validated survey that measures various emotional states \cite{heuchert2012poms}, including anger. Profile of Mood States-Short Form measured anger with 30 items. They rated their emotions ``Not at all'' (0) to ``Extremely'' (4) based on the subject's response to each item. Anger was measured after noise filtering, normalization, and feature extraction. 
+
+Dr. Boolani's team recruited 144 volunteers through word-of-mouth, flyers, university-wide emails, and announcements in large classes ($>$30 students). Participants had to be 18–36 and not have a stroke, foot wounds, orthopedic surgeries, or mobility issues. A thorough screening identified 133 participants for an extensive analysis sample. Thus, a diverse and representative sample of young adults who could complete the study's tasks without assistance was recruited to improve gait and balance findings in emotional state detection.
+
+\textit{Gait:} We were inspired by previous research using ML to detect anxiety in gait patterns on a 6-by-1-meter pathway \cite{stark2022}. Participants were instructed to walk this path back and forth for two minutes at their own pace. For our investigation, APDM Mobility Lab™ (APDM Inc, Portland, OR, USA) provided wireless Opal™ inertial sensors with a 6-meter coveanger range, including tri-axial accelerometers, gyroscopes, and magnetometers. Accelerometers measure linear acceleration, gyroscopes angular velocity, and magnetometers Earth magnetic field orientation. The study used seven Opal™ sensors at specific locations: lumbar (5th vertebra), sternum (body, just above xiphoid process), forehead (middle of frontal bone, 2.5 cm above nasal bone), feet (metatarsals, directly above metatarsophalangeal joint), and wrists. These locations measured anticipatory postural adjustments before walking for a complete gait dynamics analysis.
+
+\textit{Balance:} The Stark et al. mCTSIB measured state anxiety and balance. Since Freeman et al. found mCTSIB strongly correlated with Sensory Organization Test (SOT) scores, we used it for balance assessment. The test required participants to stand with feet apart at the APDM footplate, a transparent trapezoidal plate, and hands on hips. Four conditions assessed balance: A) Open eyes on a firm surface, B) Closed eyes, C) Open eyes on a foam surface (Airex Balance Pad Foam Balance Board Stability Cushion, dimensions 50.5 cm W × 40.1 cm D × 6.0 cm H), and D) Eyes closed on a firm surface. This method allowed nuanced balance analysis under different sensory conditions, reflecting our rigorous state anxiety and postural stability assessment.
+
+A 75-minute test was scheduled for selected participants after inclusion and exclusion criteria. Alcohol, caffeine, medications, and illicit substances were banned 24 hours before the test to ensure purity. After arriving at the lab, participants completed a SurveyMonkey Inc. survey on a Hewlett Packard Pavilion 15.6$^{\prime\prime}$ Flagship Laptop to comply with pre-test guidelines. After verification, the participants received APDM mobility monitors, a 5-digit randomizer.org identifier, and 24-hour diet, sleep, and physical activity questionnaires. These moods were assessed with the POMS-SF. After assessing balance with a 2-minute modified Clinical Test of Sensory Interaction in Balance (mCTSIB), the anger study did not use these results. Also done were two-minute walking tests. After these activities, An SECA model 220 stadiometer (Crothal Healthcare, Chino, CA, USA) and a Tanita Body Composition Analyzer TBF-410 (TBF-410, Tanita Corporation, Tokyo, Japan) measured participants' height and weight to collect baseline physiological data for anger.
+
+
+\section{STATISTICAL ANALYSIS}
+All preliminary and primary analyses were conducted using Python, version 3.8.5.
+
+Data from POMS-SF were carefully downloaded and transferred to Excel for mood scoring. We calculated each participant's balance and gait using h5 file data exported into Python (3.7). The mean, standard deviation, and variation across the test duration were calculated for each limb's gait and upper and lower extremity values. Calculations also determined the mean value for extremity limb imbalance variables (Stark et al.). Stark et al.'s paper describes calculations.
+
+Participants were divided into four anger score groups: 0, 1, 2, and 3 or higher. Participants with anger scores of 0 and 3 had significantly different gait and balance features. \textit{Angry} and \textit{Not Angry} scores were not clearly distinguished, but potential differences between 1 and 3 were acknowledged. A slight difference distinguished \textit{Angry} and \textit{Not Angry} people. This study focused on extreme anger since it pioneered gait and balance variations across anger levels. Thus, 1 and 2 anger scores were excluded. \textit{Angry} participants scored over three, while \textit{Not Angry} scored zero. The remaining 107 participants had missing values replaced by the relevant feature mean. All gait and balance features were normalized using mean and standard deviation to speed up training and classification across all models. Each of 107 refined participants had 170 gait and 132 balance assessments. The Independent Mann-Whitney U test compared age, height, and weight. This pioneering study showing the relationship between anger and gait and balance characteristics is rigorous and deep.
+
+
+\section{PRIMARY ANALYSIS}
+
+In the 302 feature dataset, not all features are equally important in distinguishing between \textit{Angry} and \textit{Not Angry }states in participants. Random Forrest (RF) algorithms were used to rank these features by importance to address this. After prioritizing features, an extensive ML pipeline was created using gait and balance metrics to predict emotional states, such as \textit{Angry} or \textit{Not Angry.} The dataset was randomly partitioned into 80\% training and 20\% testing. An oversampling strategy was used for the \textit{Angry} subset in the training segment to balance the imbalance between \textit{Angry} and \textit{Not Angry }participants. To reduce model overfitting, 10-fold cross-validation was used.
+
+This analysis used three classification algorithms: Random Forest (RF), Gradient Boost (GB), and Support Vector Classifier (SVC). RF algorithm was tested in two ways: using all 302 features and focusing on the top 5 features by importance ranking. Once the top 5 features were identified, GB and SVC algorithms were also tested on the top 5 features. These models were chosen due to their superior performance in previous studies, particularly Stark et al.'s work, and their proven efficacy in managing datasets with significant class imbalances, which is typical given the prevalence of \textit{Not Angry} individuals.
+
+Grid search was used to calibrate hyperparameters for each model, focusing on estimators and tree depth. The number of estimators represents the total number of trees in the RF model and the number of sequential boosting stages in the GB model. At the same time, the maximum depth parameter controls the complexity of the trees and the depth of the linear regression estimators. These hyperparameters were chosen to optimize model performance and reduce computational load. We tested hyperparameter values of 32, 64, 128, 256, and 512 estimators and 2, 4, 8, 16, and 32 maximum depth. SVC used an RBF kernel with gamma 0.01 and regularization parameter (C) 10. The model became more general and complex. More complex predictions were accurate using probability estimates and a stopping tolerance (tol) 0.001. These grid-searched parameters improved model accuracy and data adaptability.
+
+This research concluded with a rigorous covariance (ANCOVA) analysis to identify statistically significant differences between the \textit{Angry} and \textit{Not Angry} groups while adjusting for age, height, and weight. This may help attribute observed differences to emotional states rather than demographic or physical characteristics. 
+
+\section{RESULTS}
+Table 1 shows the demographic information and the characteristics of all participants.
+\begin{table}[h]
+\centering
+\caption{Comparison of Demographic Characteristics Between \textit{Angry} and \textit{Not Angry }Participants}
+\label{tab:demographics}
+\scriptsize % Reduce the font size
+\begin{tabular}{|>{\centering\arraybackslash}m{1.5cm}|>{\centering\arraybackslash}m{2.5cm}|>{\centering\arraybackslash}m{2.5cm}|}
+\hline
+\textbf{Characteristic} & \textbf{\textit{Angry} Group (Mean ± SD)} & \textbf{\textit{Not Angry} Group (Mean ± SD)} \\ \hline
+Participants (Male/Female) & 16 (7/9) & 91 (34/57) \\ \hline
+Height (cm) & 172.56 ± 8.52 & 173.56 ± 8.18 \\ \hline
+Weight (kg) & 74.51 ± 16.87 & 75.68 ± 15.41 \\ \hline
+Age (years) & 25.00 ± 6.42 & 25.88 ± 8.61 \\ \hline
+\end{tabular}
+\end{table}
+
+The top five ranked features using an RF were mean velocity in the sagittal plane with eyes closed and feet on the ground, the centroidal frequency with eyes closed and feet on the foam surface, mean lumbar in the sagittal plane minimum, angle root mean square sway in the sagittal plane with eyes closed and feet on the ground, and mean lower limb stance gait cycle time. Table 1 below shows the top 5 features after ranking based on relative importance. The top 5 features, as shown, are balance-related.
+
+
+\begin{table}[h!]
+\centering
+\caption{Top 5 Features vs Their Relative Importance}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Feature Name} & \textbf{Relative Importance} \\ \hline
+Asymmetry step variability & 0.037771455 \\ \hline
+GaitJointNeckFlexExtMin.degreesmean & 0.027127931 \\ \hline
+Asymmetrymidswingelevation & 0.026252951 \\ \hline
+GaitJointNeckFlexExtMax.degreesmean & 0.022110997 \\ \hline
+PosturalSwayAcc95EllipseSwayAream2s4 & 0.022037050 \\ \hline
+\end{tabular}
+\end{table}
+
+The GB model, trained using the top 5 features, achieved an accuracy of 77.3\% in the initial trial. Although the RF model with all 302 features achieved the same accuracy, it accurately predicted that none of the test participants were angry. Specifically, SVC demonstrated superior performance in differentiating between anger levels 0 and 2, as well as levels 1 and 3+, and hence axiomatically between levels 0 and 3+. Given the negligible difference between levels 1 and 2, levels 0 and 1, and levels 2 and 3, it is reasonable to categorize participants into three groups: 0, 1 and 2, and then 3. This model achieved a mean accuracy of 85.32\% (F1 score of 0.8532), surpassing the performance of RF, KNeighbors, Decision Tree, and GB classifiers. 
+
+\begin{table*}[h]
+\centering
+\caption{Significant Differences in Gait and Balance Characteristics between \textit{Angry} and \textit{Not Angry} Participants}
+\label{tab:gait_balance_diff}
+\begin{tabular}{|l|l|l|}
+\hline
+\multicolumn{3}{|c|}{\textbf{Gait Characteristics}} \\ \hline
+\textbf{Characteristic} & \textbf{\textit{Angry} Group (Mean ± SD) in cm} & \textbf{\textit{Not Angry} Group (Mean ± SD)in cm} \\ \hline
+
+Gait Joint Back Flexion Extension Minimum & $0.0444^\circ \pm 5.78$ & $-2.72^\circ \pm 4.54$ \\ \hline
+Gait Joint Neck Left Lateral Bend Maximum (SD) & $3.10^\circ \pm 2.13$ & $2.27^\circ \pm 1.11$ \\ \hline
+Gait Joint Neck Flexion Extension Maximum (SD) & $7.38^\circ \pm 5.10$ & $5.41^\circ \pm 2.11$ \\ \hline
+Gait Joint Neck Flexion Extension Minimum (SD) & $7.03^\circ \pm 4.23$ & $5.41^\circ \pm 2.11$ \\ \hline
+Gait Joint Neck Flexion Extension Range (SD) & $4.43^\circ \pm 2.34$ & $3.43^\circ \pm 1.38$ \\ \hline
+Asymmetry Mid-Swing Elevation (Mean) & $10.3^\circ \pm 8.53$ & $5.57^\circ \pm 1.66$ \\ \hline
+Gait Lumbar Sagittal Range of Motion (Mean) & $4.75^\circ \pm 0.822$ & $5.57^\circ \pm 1.66$ \\ \hline
+\multicolumn{3}{|c|}{\textbf{Balance Characteristics}} \\ \hline
+Postural Sway Acceleration Frequency Dispersion & $0.612^\circ \pm 0.0841$ & $0.647^\circ \pm 0.0600$ \\ \hline
+Mean Velocity (Balance) & $0.116^\circ \pm 0.0520$ & $0.181^\circ \pm 0.122$ \\ \hline
+\end{tabular}
+\end{table*}
+
+We observed significant differences (p < 0.05) in several gait and balance characteristics between \textit{Angry} and \textit{Not Angry} participants. Notably, the \textit{Angry} group exhibited higher variability in neck flexion-extension (e.g., Gait Joint Neck Flexion Extension Maximum, 7.38° ± 5.10 vs. 5.41° ± 2.11) and a lower mean in Gait Lumbar Sagittal Range of Motion (4.75° ± 0.822 vs. 5.57° ± 1.66). Additionally, \textit{Angry} participants had reduced Postural Sway Acceleration Frequency Dispersion (0.612° ± 0.0841 vs. 0.647° ± 0.0600) and Mean Velocity (0.116° ± 0.0520 vs. 0.181° ± 0.122), indicating lower postural stability. As shown in Table II, there are significant differences in gait and balance characteristics between \textit{Angry} and \textit{Not Angry }participants.
+
+
+
+
+\section{DISCUSSION}
+The RF analysis feature ranking process showed that anger classification prioritized gait overbalance. The analysis indicates that gait dynamics strongly reflect anger, with four of the top five features being gait-related and a similar trend in the top 20 features. 
+
+SVC model superiority suggests a strong correlation between anger and specific gait characteristics. Despite 100\% training accuracy, the RF model was overfitting, indicating a performance gap between training and unseen data (Table IV). 
+
+
+
+\begin{table}[h!]
+\centering
+\caption{Comparison of Confusion Matrices for RF and GB Classifiers}
+\label{tab:confusion_matrices}
+\begin{tabular}{|>{\centering\arraybackslash}m{2cm}|>{\centering\arraybackslash}m{1cm}|>{\centering\arraybackslash}m{1cm}|>{\centering\arraybackslash}m{1cm}|>{\centering\arraybackslash}m{1cm}|}
+\hline
+\textbf{Classifier} & \textbf{True Positive} & \textbf{True Negative} & \textbf{False Positive} & \textbf{False Negative} \\ \hline
+\textbf{RF Classifier (Top 5 Features)}  & 0 & 17 & 0 & 5 \\ \hline
+\textbf{GB Classifier (Top 5 Features)} & 1 & 16 & 1 & 4 \\ \hline
+\textbf{SVC Classifier (Top 5 Features)} & 4 & 17 & 1 & 0 \\ \hline
+\end{tabular}
+\end{table}
+
+The GB model overfitted, but the top 5 features model better classified anger. Due to data imbalance and overfitting, more balanced datasets and possibly more advanced sampling or model-tuning strategies are needed to improve model performance.
+
+The SVC model's high accuracy and F1 score show it can detect subtle gait patterns associated with anger. It matters for many reasons. First, it shows that ML can detect how emotional states, especially anger, affect gait. Second, gait analysis can measure emotions non-invasively, making it a promising real-time mental health monitoring and intervention tool.
+
+The SVC model's correlation between gait and emotions suggests that emotions may change gait physiologically. These changes may result from emotional responses to muscle tension, gait speed, stride length, and posture. Anger-induced fight-or-flight responses may change these gait characteristics in SVC models.
+
+\section{CONCLUSION}
+Feature ranking and model training results raise many research questions. First, gait predicts anger, suggesting further research into gait parameters and emotions. Second, overfitting and data imbalance require larger and more diverse datasets for model training. More \textit{Angry} participants may improve predictive models and balance data. Future research may examine different model hyperparameters, ML algorithms, and deep learning to improve predictive accuracy and generalization to new data.
+
+The exploratory study predicts anger-reporting individuals with 85.32\% accuracy using ML classification. Instead of balanced metrics, gait classifies anger. The study found significant neck, back, lumbar, and swing elevation differences between \textit{Angry} and \textit{Not Angry} people. The imbalance between anger-reporting and non-reporting participants overshadows the study's anger classification success. This imbalance made classification models overfit and underperform on test data. Future research must address this issue. Larger studies could increase anger reporting, balancing ML model training and testing datasets. Enriching the dataset would strengthen classification models and enable more nuanced emotional and physical manifestation research. Future research may reveal psychophysiological expressions of emotions by correlating more emotional states with physical characteristics. ML algorithms should address imbalanced datasets and overfitting to improve predictive accuracy and generalizability. This expanded ML anger classification emphasizes data imbalances and psychophysiology. We can improve mental health research and practice by understanding how emotions like anger manifest physically and developing new therapeutic interventions and more accurate emotional state detection methods.
+
+
+\addtolength{\textheight}{-12cm}   % This command serves to balance the column lengths
+                                  % on the last page of the document manually. It shortens
+                                  % the textheight of the last page by a suitable amount.
+                                  % This command does not take effect until the next page
+                                  % so it should come on the page before the last. Make
+                                  % sure that you do not shorten the textheight too much.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\iffalse
+\section*{APPENDIX}
+
+Appendixes should appear before the acknowledgment.
+
+\section*{ACKNOWLEDGMENT}
+
+The preferred spelling of the word ÒacknowledgmentÓ in America is without an ÒeÓ after the ÒgÓ. Avoid the stilted expression, ÒOne of us (R. B. G.) thanks . . .Ó  Instead, try ÒR. B. G. thanksÓ. Put sponsor acknowledgments in the unnumbered footnote on the first page.
+
+\fi
+
+
+
+\bibliographystyle{IEEEtran}
+\bibliography{ref}
+
+
+
+\end{document}

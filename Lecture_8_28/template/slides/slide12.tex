@@ -1,0 +1,14 @@
+% --- Slide 12 ---
+\begin{frame}{Short-Time Fourier Transform (STFT)}
+\begin{itemize}
+  \item A single spectrum “freezes” time — no dynamics shown.
+  \item STFT: split signal into short overlapping frames (20–30 ms).
+  \item Compute FFT for each frame → sequence of spectra.
+  \item Stacking spectra across time produces a \textbf{spectrogram}.
+  \item Lets us see both the frequency content and how it changes over time.
+\end{itemize}
+ \vspace{3ex}
+\begin{center}
+  \includegraphics[width=0.9\linewidth]{resources/stft_windows.png}
+\end{center}
+\end{frame}

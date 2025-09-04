@@ -1,0 +1,375 @@
+\documentclass{IEEEoj-data}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx,color}
+\usepackage{textcomp}
+\usepackage{hyperref}
+\usepackage{balance}
+\usepackage{cite}
+\usepackage{float}
+\usepackage{array}
+\usepackage{hhline}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{comment}
+\usepackage{forest}
+\usepackage{xurl}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{color,soul}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\AtBeginDocument{\definecolor{ojcolor}{cmyk}{0.93,0.59,0.15,0.02}}
+
+\begin{document}
+%\receiveddate{00 April, 2024}
+%\reviseddate{11 April, 2024}
+%\accepteddate{00 April, 2024}
+%\publisheddate{00 May, 2024}
+%\currentdate{24 June, 2024}
+%\doiinfo{DD.2024.0910000}
+
+\title{\textcolor{black}{Descriptor:} \textcolor{ieeedata}{\textit{ Voice Pre-Processing and Quality Assessment Dataset}} (VPQAD)}
+
+\author{Ajan Ahmed\authorrefmark{1}, Md Jahangir Alam Khondkar\authorrefmark{1}, Ansen Herrick\authorrefmark{1}, {Stephanie Schuckers}\authorrefmark{1} and Masudul H. Imtiaz\authorrefmark{1}}
+
+
+\affil{Dept of Electrical and Computer Engineering, Clarkson University, Potsdam, NY, USA.}
+
+
+\corresp{CORRESPONDING AUTHOR: Masudul H. Imtiaz (e-mail: mimtiaz@clarkson.edu).}
+
+\markboth{IEEE-DATA  Descriptor Article Template}{Author \textit{et al.}}
+
+\begin{abstract}
+This paper introduces the Voice Pre-processing and Quality Assessment Dataset (VPQAD), a scalable resource developed to validate various pre-processing techniques and improve voice signal quality in noisy environments. The dataset comprises voice recordings from 50 participants aged 18 to 40, captured in controlled real-life conditions using Audio Technica AT2020 and SHURE SM58 microphones. These high-quality recordings, made under diverse noise levels and settings, could be used for testing and developing voice enhancement algorithms. The dataset includes detailed metadata on the environment and participant demographics for analyzing and improving speech clarity and intelligibility, particularly in challenging conditions. To protect privacy, all data have been anonymized. VPQAD has been made public to promote collaborative research and advance research in biometrics, telecommunications, assistive technologies, and other applications requiring clear voice communication.\\
+\\
+ \\ 
+{\textcolor{ieeedata}{\abstractheadfont\bfseries{IEEE SOCIETY/COUNCIL}}} Signal Processing Society (SPS)\\  
+ \\
+ {\textcolor{ieeedata}{\abstractheadfont\bfseries{DATA DOI/PID}}} 10.21227/yb1h-hs38\\ 
+  
+ {\textcolor{ieeedata}{\abstractheadfont\bfseries{DATA TYPE/LOCATION}}}   Audio; Potsdam, NY, USA
+
+\end{abstract}
+
+
+
+\begin{IEEEkeywords}
+Automated speaker recognition (ASR), Noise-robust ASR systems, Speech quality assessment, Voice datasets, Voice pre-processing, Text-dependent speech, Text-independent speech.
+\end{IEEEkeywords}
+
+\maketitle
+
+\section*{BACKGROUND} 
+
+Developing reliable voice processing technologies has become increasingly crucial in our digitally connected world, where clear and intelligible speech communication is essential \cite{donahue2018speech}. Background noise and poor recording environments may degrade the quality of voice signals, impacting various applications from telecommunications to voice-controlled systems \cite{fendji2021survey}. For instance, speaker recognition systems may struggle to differentiate between speakers when there is a high level of ambient noise, which can reduce the accuracy of the recognition process\cite{kinnunen2010overview, erdogan2017deep}.
+
+Over the years, several datasets have been developed to support research in voice processing. However, many resources are limited, often focusing on controlled environments or lacking the diversity needed to simulate real-world noise conditions\cite{hershey2010superhuman}. These datasets have been invaluable in advancing research. Still, their inability to capture the full complexity of modern-day voice applications has created a need for more robust and comprehensive datasets \cite{ elizalde2020cross}.
+
+In response to this need, we introduce the \textbf{Voice Pre-Processing and Quality Assessment Dataset (VPQAD)}, a comprehensive resource developed to facilitate research in improving voice signal quality in noisy environments. VPQAD comprises voice recordings from 50 participants captured using high-quality microphones in controlled, real-world noise conditions. Additionally, VPQAD includes both text-dependent and text-independent speech from each participant, allowing for various analyses and applications.
+
+While VPQAD serves as a general-purpose dataset for enhancing voice signal clarity, its most significant application could be advancing Automated Speaker Recognition (ASR) systems. ASR technology, vital for security, authentication, and numerous other applications, depends heavily on the quality of input signals \cite{dua2022lstm}. Noise and poor recording conditions can significantly impair ASR accuracy, leading to incorrect speaker identification and reduced system reliability \cite{dubey2018speech}. 
+
+In this paper, we discuss the data collection process, the variety of noise environments, and the metadata accompanying each recording. Additionally, we explore how VPQAD can be used to push the boundaries of current ASR technology, enabling more accurate speaker recognition in real-world scenarios. 
+
+\subsection*{RELATED WORK}
+One of the earliest and most widely used datasets is the \textbf{TIMIT} Acoustic-Phonetic Continuous Speech Corpus, developed in the late 1980s. TIMIT is renowned for its phonetic richness, making it ideal for phoneme recognition and speech synthesis. However, its clean recording conditions limit its effectiveness in developing noise-robust ASR systems \cite{garofolo1993timit}.
+
+\textbf{LibriSpeech}, a large-scale corpus derived from public domain audiobooks, offers over 1,000 hours of read English speech. It is widely used as a standard ASR benchmark. Despite its extensive coverage, LibriSpeech primarily features read speech and lacks the environmental noise diversity necessary for training robust ASR systems \cite{panayotov2015librispeech}.
+
+The Aurora project introduced a series of datasets like \textbf{Aurora-2} and \textbf{Aurora-4}, specifically designed to test the noise robustness of ASR systems. These datasets are valuable for developing noise-robust algorithms because they focus on degraded speech quality. However, they are limited by the artificial nature of the introduced noise and a lack of linguistic diversity \cite{hirsch2000aurora}.
+
+The \textbf{AMI Meeting Corpus} provides a rich resource for research involving multi-party meetings in various acoustic environments. This dataset, which includes audio, video, and transcripts, is particularly relevant for ASR and speaker identification in noisy, multi-speaker settings. However, its complexity requires sophisticated models to achieve high accuracy \cite{e31e8df362d44804b809e8a19e908185}.
+
+\textbf{Mozilla’s Common Voice dataset} stands out for its linguistic diversity, with recordings in over 70 languages, making it one of the most inclusive datasets available. However, the variability in recording quality due to the wide range of devices and environments used by contributors presents challenges for ASR development \cite{commonvoice2023}.
+
+\textbf{VoxCeleb} is a large-scale speaker identification dataset with speech samples extracted from YouTube videos. It captures various acoustic environments, ranging from studio-quality interviews to noisy public events. While VoxCeleb is particularly useful for speaker recognition and verification tasks, its focus on speaker identification limits its broader applicability to general ASR research \cite{nagrani2017voxceleb}.
+
+Finally, the \textbf{CHiME} challenge series provides datasets designed to test ASR systems in noisy, everyday environments such as public transport and cafes. The CHiME datasets, while valuable for their intended applications, focus on multi-microphone, far-field conditions, making them less suitable for tasks involving single-microphone recordings or specific noise environments such as low-bandwidth audio\cite{barker2015chime}.
+
+\begin{table*}[h]
+\centering
+\caption{Summary of the VPQAD dataset versus prior work. This table focuses on research use, speaker diversity, language, speech style, recording environment, and the inclusion of background noise, categorized as artificially added or from real-world scenarios.}
+\resizebox{\textwidth}{!}{%
+\begin{tabularx}{\textwidth}{|>{\hsize=0.5\hsize}X|>{\hsize=0.6\hsize}X|>{\hsize=0.7\hsize}X|>{\hsize=0.8\hsize}X|>{\hsize=0.6\hsize}X|>{\hsize=0.6\hsize}X|>{\hsize=0.6\hsize}X|>{\hsize=1.2\hsize}X|}
+\hline
+\textbf{Dataset}               & \textbf{Public} & \textbf{Audio Type}                & \textbf{Background Noise}        & \textbf{Number of Speakers} & \textbf{Language}  & \textbf{Speech Style}  & \textbf{Recording Environment} \\ \hhline{|=|=|=|=|=|=|=|=|}
+\hhline{|=|=|=|=|=|=|=|=|}
+\textbf{VPQAD} & \textbf{Yes} & \textbf{Text-Dependent and Independent} & \textbf{Real-World Scenarios} & \textbf{50} & \textbf{English} & \textbf{Mixed} & \textbf{Cafeterias and Laboratories during lab classes} \\ \hhline{|=|=|=|=|=|=|=|=|}
+TIMIT                      & No                 & Text-Dependent                & None                        & 630                    & English       & Read Speech       & Studio                    \\ \hline
+LibriSpeech                & Yes                & Text-Dependent                & None                        & 2,456                  & English       & Read Speech       & Various                   \\ \hline
+Aurora-4                   & No                 & Text-Dependent                & Artificially Added           & 83                     & English       & Read Speech       & Synthetic and Real-World    \\ \hline
+AMI Meeting Corpus         & No                 & Text-Independent              & Real-World Scenarios         & 100+                   & English       & Conversational    & Office and Meeting Rooms    \\ \hline
+Common Voice               & Yes                & Text-Dependent                & Real-World Scenarios         & 70,000+                & Multilingual  & Read Speech       & Various                   \\ \hline
+VoxCeleb                   & No                 & Text-Independent              & Real-World Scenarios         & 7,000+                 & English       & Conversational    & Various                   \\ \hline
+CHiME-3                    & No                 & Text-Independent              & Real-World Scenarios         & Various                & English       & Conversational    & Public Transport and Cafes  \\ \hline
+\end{tabularx}
+}
+\label{tab:dataset_summary}
+\end{table*}
+
+Table 1 compares VPQAD with existing datasets, highlighting their contributions and limitations in ASR and speech processing. While each dataset has advanced the field by addressing challenges like noisy environments and diverse speaker populations, gaps remain, particularly in real-world noise conditions and linguistic diversity. 
+
+\subsection*{CONTRIBUTIONS OF THIS PAPER}
+One of VPQAD's most significant contributions is its dual approach to capturing text-dependent speech (the same specific phrases or words are used by speakers\cite{kinnunen2010overview}) and text-independent speech (speakers can use any words or phrases\cite{campbell1997speaker}) from each participant to allow diverse ASR research and development needs. Text-dependent speech is crucial for security applications relying on specific authentication phrases, such as voice-based systems where users must say a predefined password like ``apple" for authentication. In contrast, text-independent speech supports broader applications, such as speaker verification in customer service call centers, where the system must recognize speakers regardless of their words. 
+
+Another significant contribution is the incorporation of real-world noise into the recordings. Unlike many datasets that add synthetic noise to otherwise clean recordings, VPQAD’s audio data is captured in naturally noisy environments, such as cafeterias and laboratories during active sessions. This aspect is critical for advancing noise-robust ASR systems, as it better simulates the actual conditions in which they are expected to operate.
+
+VPQAD also emphasizes balanced speaker representation, featuring recordings from 50 diverse participants. This balance is essential for training ASR models that generalize well across different voices, preventing overfitting to specific demographic characteristics and thereby reducing bias. In addition to diversity in speakers, VPQAD includes a mix of speech styles—from conversational to naming objects. 
+
+Furthermore, this paper introduces proprietary software specifically developed to facilitate the data collection process for VPQAD. This software automates the presentation of prompts and images to participants, ensuring consistency in data collection across sessions. By providing a controlled and repeatable environment for eliciting text-dependent and text-independent speech, the software plays a crucial role in the quality and reliability of the VPQAD dataset. 
+
+The dataset’s design also supports future expansion, particularly in the multilingual domain. While VPQAD currently focuses on English, its framework and methodology provide a solid foundation for including other languages. This potential for expansion is crucial as the demand for multilingual ASR systems grows globally, making VPQAD a potentially invaluable resource for researchers working on ASR technologies that need to accommodate multiple languages.
+
+Additionally, GitHub links to Matlab and Python scripts created by the authors to measure audio quality and edit audio clips are provided.
+
+\section*{COLLECTION METHODS AND DESIGN} 
+
+\subsection*{Institutional Review Board (IRB) Approval}
+VPQAD was developed following rigorous ethical guidelines and procedures approved by the Institutional Review Board (IRB Approval No. 24-42) at Clarkson University \cite{clarkson_irb}. This approval ensures that all aspects of the research involving human subjects adhere to the highest ethical standards, particularly regarding informed consent, data confidentiality, and the overall treatment of participants.
+\paragraph{Ethical Considerations and Informed Consent}
+The IRB’s primary role is to safeguard the rights and well-being of research participants. All participants were fully informed about the study's nature, potential risks and benefits, and their rights as participants. Each participant signed an informed consent form detailing the study's purpose, procedures, data-sharing permissions, and measures to ensure their confidentiality. Flyers were distributed throughout the university campus to recruit participants.
+\paragraph{Data Confidentiality and Security}
+The IRB addressed the critical concern of protecting participant data. All voice recordings and associated metadata were anonymized before inclusion in the dataset, meaning no identifying information was linked to the tapes. After anonymization, all identifiable data were permanently deleted, and the consent forms were physically and securely stored at the university. The data was stored in secure, password-protected environments, accessible only to authorized researchers.
+
+\subsection*{Participant Recruitment and Consent}
+Participants for the VPQAD dataset were recruited from the Clarkson University community through flyers and electronic communications. All potential participants were provided with detailed information about the study, including its objectives, procedures, and their rights as participants. Informed consent was obtained from all participants before the data collection began. 
+\subsection*{Recording Environments}
+
+Recordings were conducted in controlled, naturally noisy environments. The primary locations for data collection included:
+
+\begin{itemize}
+    \item \textbf{University Cafeteria}: Data was collected at lunchtime between 12 and 2 pm when the cafeteria is most filled during the day. Background noises include conversations, the clinking of utensils and plates, footsteps, background music, kitchen sounds, cash registers, payment beeps, moving chairs, ambient noise, and outside noise.
+    \item \textbf{Laboratories during lab sessions}: Data was collected during lab sessions between 12 and 2 pm. The lab classes had about 25-30 students conducting their lab sessions. Background noises include conversations between students and instructors, the buzzing or beeping of electronic devices, the hum of power supplies or transformers, the clicking of switches or buttons, the whirring of cooling vents, the clinking of components being handled, the sound of keyboards and mice, etc.
+\end{itemize}
+
+Figure~\ref{fig:live_collection} shows examples of these environments' live data collection process.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.45\textwidth]{data_collection.png} % Replace with the actual path to the image
+    {\includegraphics[width=0.45\textwidth]{IMG_1531.jpg}} 
+    \caption{Live data collection in Electrical Engineering lab (top) and University Cafeteria (bottom).}
+    \label{fig:live_collection}
+\end{figure}
+
+\subsection*{Recording Procedure Using Custom Software}
+The data collection software was built using Python, using the pyaudio library for real-time audio capture, at a sampling rate of 44,100 samples per second. The software includes the functionality to automatically detect available microphones on the system and allows the user to select one or two microphones depending on their recording needs. If no selection is made, a default microphone is activated.
+
+The software's graphical user interface (GUI) was designed to display images and instructional text during the recording process. The GUI integrates features such as microphone status indicators, customizable image sequences, and a settings menu for configuring recording parameters. The threading functionality in Python enables the simultaneous recording of audio from multiple microphones. Additionally, the software incorporates logic for window resizing, allowing it to be used across various screen sizes and resolutions without compromising the clarity of displayed text or images.
+
+The contributed software presented images to be named out loud and text prompts on the screen. This process was divided into two key phases:
+
+\begin{itemize}
+    \item \textbf{Text-Dependent Phase}: Participants were shown a series of images (e.g., a flower, a frog, a bike) along with corresponding text labels and were instructed to say the name of each object out loud.  Each audio clip consists of 30 seconds of data collected for every participant in each session. Ten spoken words were within that time frame: flower, frog, bike, car, fork, cinnamon, pizza, broccoli, chair, and bear. The following script can be used to trim this clip into smaller segments containing individual words spoken: \url{https://github.com/ahmedajan/SNR_Calculation_For_VPQAD/blob/main/audio_Segmentation.m}.
+
+    \item \textbf{Text-Independent Phase}: Participants were also given prompts that required spontaneous speech, such as describing a course they liked recently or their research. A total of 20 seconds of data were collected for every participant in each session. 
+\end{itemize}
+
+This 20-second window reflects real-world constraints, ensuring that models can perform effectively with limited data. Additionally, collecting 20 seconds of speech per participant is often sufficient because it captures essential voice characteristics, such as pitch, timbre, and speaking rate, which are crucial for speaker recognition \cite{hansen2015speaker}.
+
+
+The example of images that showed up on the interface of the custom software used during these sessions are shown in Figure~\ref{fig:software_screenshot}.
+
+\begin{figure*}[h]
+    \centering
+    \includegraphics[width=0.32\textwidth]{1.jpg}
+    \includegraphics[width=0.32\textwidth]{2.jpg}
+    \includegraphics[width=0.32\textwidth]{3.jpg}
+    \includegraphics[width=0.32\textwidth]{4.jpg}
+    \includegraphics[width=0.32\textwidth]{5.jpg}
+    \includegraphics[width=0.32\textwidth]{6.jpg}
+    
+    \caption{Screenshots of the images that showed up on the interface of the software during data collection.}
+    \label{fig:software_screenshot}
+\end{figure*}
+
+\subsection*{Recording Equipment}
+
+All voice recordings were captured using the Audio Technica AT2020 \cite{audio-technica2020} and SHURE SM58 \cite{shure_sm58} models shown in Figure~\ref{fig: equipment_1}. Their technical specifications can be found on each of the manufacturer's respective commercial websites\cite{audio-technica2020, shure_sm58}. 
+
+The recordings were made at a standard sampling rate of 44.1 kHz. The Audio-Technica AT2020 operates within a frequency range of 20 Hz to 20 kHz, has a sensitivity of -37~dB, and can handle a maximum sound pressure level (SPL) of 144~dB. It requires 48V phantom power to operate and connects via an XLR output\cite{audio-technica2020}. The Shure SM58 operates within a frequency response range of 50 Hz to 15 kHz and is optimized to emphasize clarity in the vocal midrange while attenuating low-frequency background noise\cite{shure_sm58}.
+
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.2\textwidth]{audio-technica-at2020.jpg} % Replace with the actual path to the image
+    \includegraphics[width=0.2\textwidth]{shure-sm58-microphone-03-600x903.jpg} % Replace with the actual path to the image
+    \caption{Microphones used in the recording: Audio Technica AT2020 (left) and SHURE SM58 (right).}
+    \label{fig: equipment_1}
+\end{figure}
+
+
+\subsection*{Dataset Structure}
+
+VPQAD is organized into directories based on recording sessions, with each session containing:
+
+\begin{itemize}
+    \item \textbf{Text-Dependent Recordings}: Stored in \texttt{td/}
+    \item \textbf{Text-Independent Recordings}: Stored in \texttt{tid/}
+\end{itemize}
+\subsection*{Speech Content}
+
+VPQAD includes:
+\begin{itemize}
+    \item \textbf{Text-dependent}: recordings with specific objects being named out loud. Figure~\ref{fig: waveform_1} shows a waveform of text-dependent data where an energy-based recognition script detects spoken words.
+    \item \textbf{Text-independent recordings}: free-form speech of people uniquely describing their recent course or research.
+\end{itemize}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\textwidth]{waveform.png} % Replace with the actual path to the image
+    \caption{Waveform of a text-dependent data. The purple-shaded frames are the ones where speech is detected.}
+    \label{fig: waveform_1}
+\end{figure}
+
+
+\section*{VALIDATION AND QUALITY} 
+\subsection*{Data Quality Control}
+
+Each recording was manually reviewed for clarity and consistency to ensure the highest quality data. The final dataset excluded records that contained any clipping, inconsistent sampling rates (44.1 kHz), unclear or interrupted speech, and technical malfunctions.
+
+\subsection*{Speaker Diversity}
+
+As shown in Table 2, the dataset includes recordings from 50 participants of diverse backgrounds, ensuring broad representation across age, gender, and accents, which is crucial for training ASR models that generalize well.
+
+\begin{table}[h!]
+\centering
+\caption{Participant Demographic Information}
+\begin{tabular}{|>{\centering\arraybackslash}m{1.5cm}|>{\centering\arraybackslash}m{2.5cm}|>{\centering\arraybackslash}m{1.5cm}|}
+\hline
+\textbf{Category}           & \textbf{Subcategory}               & \textbf{Number of Participants} \\
+\hline
+\textbf{Gender}              & Man                               & 39 \\
+                             & Woman                             & 9 \\
+                             & Prefer not to respond             & 2 \\
+\hline
+\textbf{Race}                & Caucasian                         & 31 \\
+                             & Black                             & 8 \\
+                             & Hispanic                          & 3 \\
+                             & Native American                   & 1 \\
+                             & Middle Eastern                    & 1 \\
+                             & Indian                            & 3 \\
+                             & Asian                             & 2 \\
+                             & Other                             & 1 \\
+\hline
+\textbf{Age}                 & 18-25 years                       & 39 \\
+                             & 26-30 years                       & 6\\
+                             & 31-40 years                       & 5 \\
+\hline
+\end{tabular}
+\label{tab:diversity}
+\end{table}
+
+
+\subsection*{Audio Quality Metrics}
+The audio properties highlighted in Table~\ref{tab:audio_quality} demonstrate the key attributes. Each participant recorded a total of 50 seconds, including both text-dependent and text-independent data in each session. Noise levels were measured in A-weighted decibels (dBA) using calibrated microphones. The noise levels ranged between 4.86 dBA and 62 dBA, with an average of 19.60 dBA. This range reflects noise from near-silent environments (4.86~dB) to moderately noisy settings like normal conversation (62~dB)\cite{audicus, lexiehearing, noiseawareness}. 
+
+\begin{table}[h]
+    \centering
+    \caption{Summary of Audio properties in the VPQAD Dataset}
+    \label{tab:audio_quality}
+    \begin{tabular}{|p{4.5cm}|c|}
+        \hline
+        \textbf{Metric} & \textbf{Value} \\ \hline
+        \textbf{Sampling Rate} & 44.1 kHz \\ \hline
+        \textbf{Bit Depth} & 16-bit \\ \hline
+        \textbf{Average Noise Level of all audio files} & 19.60~dB \\ \hline
+        \textbf{Total Duration of Recordings} & 68 minutes \\ \hline
+    \end{tabular}
+\end{table}
+
+Table~\ref{tab:snr_values} \hl{shows various SNR values calculated.} The signal-to-noise ratio (SNR) was calculated using the following formula:
+
+\[
+\text{SNR (in dB)} = 10 \times \log_{10} \left( \frac{P_{\text{signal}}}{P_{\text{noise}}} \right)
+\]
+
+where \(P_{\text{signal}}\) is the power of the speech signal and \(P_{\text{noise}}\) is the power of the background noise. The power for both the signal and noise was computed as the mean square of their respective amplitudes:
+
+\[
+P = \frac{1}{N} \sum_{n=1}^{N} x[n]^2
+\]
+
+where \(x[n]\) represents the amplitude of the signal (for \(P_{\text{signal}}\)) or the noise (for \(P_{\text{noise}}\)) at sample \(n\), and \(N\) is the total number of samples.
+
+To estimate noise, the code assumes that the low-energy portions of the signal correspond to noise. Specifically, any segment of the audio where the amplitude falls below a predefined threshold (based on the mean signal energy) is considered noise, and the rest is considered the speech signal. The signal-to-noise ratio was also calculated using two additional methods: Segmented SNR (SegSNR) and Frequency-Weighted SNR (fwSNR). For Segmented SNR, the signal-to-noise ratio is computed over short, fixed-length segments of the signal. Each segment’s SNR is calculated using the formula:
+
+\[
+\text{SegSNR (in dB)} = 10 \times \log_{10} \left( \frac{P_{\text{segment}}}{P_{\text{noise}}} \right)
+\]
+
+where \(P_{\text{segment}}\) is the power of the speech signal in each segment, and \(P_{\text{noise}}\) is the power of the noise. The final SegSNR is the average of the SNR values over all segments. The segment lengths are chosen based on typical speech durations, often around 20 to 30 milliseconds, which are sufficient to capture phoneme-level details in speech. In our code, noise is estimated by identifying low-energy segments of the signal, assuming that these segments correspond to noise-dominated regions, based on a threshold relative to the overall signal energy.
+
+For Frequency-Weighted SNR (fwSNR), the A-weighting filter is used to emphasize frequency bands that are more important for human hearing. This filter applies greater weight to mid-frequencies (500 Hz to 5 kHz) and attenuates lower and higher frequencies. The formula is:
+
+\[
+\text{fwSNR (in dB)} = 10 \times \log_{10} \left( \frac{P_{\text{A-weighted signal}}}{P_{\text{A-weighted noise}}} \right)
+\]
+
+where \(P_{\text{A-weighted signal}}\) and \(P_{\text{A-weighted noise}}\) are the power values of the signal and noise after applying the A-weighting filter. In the code, noise is estimated similarly to SegSNR, by identifying low-energy portions of the audio that fall below a set threshold. The scripts used for SNR calculations  can be found here: \url{https://github.com/ahmedajan/SNR_Calculation_For_VPQAD/tree/main}
+
+\begin{table}[ht]
+\centering
+\caption{Summary of different SNR for VPQAD}
+\begin{tabular}{|>{\centering\arraybackslash}m{2cm}|>{\centering\arraybackslash}m{1cm}|>{\centering\arraybackslash}m{1cm}|>{\centering\arraybackslash}m{1cm}|}
+\hline
+\textbf{Metric}               & \textbf{Highest Value (dB)} & \textbf{Lowest Value (dB)} & \textbf{Mean Value (dB)} \\ \hline
+SNR                           & 45.22                        & 15.35                        & 22.57                     \\ \hline
+Segmented SNR (SegSNR)        & 42.14                        & 18.73                        & 24.92                     \\ \hline
+Frequency-Weighted SNR        & 44.50                        & 15.60                        & 23.86                     \\ \hline
+\end{tabular}
+
+\label{tab:snr_values}
+\end{table}
+
+\section*{RECORDS AND STORAGE} 
+
+
+\subsection*{Data Processing and Storage}
+After each recording session, the data was stored in a secure, password-protected digital archive, with access only to authorized researchers. This was done to maintain privacy while all identifying information was separated from the audio files and permanently deleted from the recordings. The files were anonymized by assigning each recording a unique identification code, ensuring no personal information was linked to the voice data. This ensured that the dataset could now be made public while maintaining participants' privacy according to the IRB regulations.
+
+\subsection*{File Naming Conventions and Folder Architecture}
+
+Files are named subjectID\_ microphoneNumber\_ RecordingType.wav (e.g., sub001\_1\_td.wav). Figure~\ref{fig: dt} shows the Directory architecture. Microphone number 1 is the AT2020, and microphone number 2 represents the SM58. For recording type, td represents text-dependent data, and tid represents text-independent data.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.4\textwidth]{dt.jpeg}
+    \caption{Data Directory Architecture. TD represents the folder with text-dependent data and TID represents folder with text-independent data.}
+    \label{fig: dt}
+\end{figure}
+
+\balance
+\section*{INSIGHTS AND NOTES} 
+\subsection*{Accessing data}
+The Voice Pre-Processing and Quality Assessment Dataset (VPQAD) is intended exclusively for academic research. To obtain access, researchers are required to sign the End User License Agreement (EULA), which can be requested via email at \href{mailto:mimtiaz@clarkson.edu}{mimtiaz@clarkson.edu} or downloaded directly from the IEEE Dataport. A signed EULA must then be returned to this email address. Only emails originating from academic accounts will be accepted.
+
+\subsection*{Dataset Limitations}
+With VPQAD, several limitations should be considered. The mean noise level of 19.60~dB suggests that most of the data was collected in moderately noisy environments, similar to what might be experienced in university settings. While this range is suitable for simulating low to moderate noise conditions, it does not fully capture highly noisy environments such as urban streets or industrial settings, which typically feature noise above 70~dB. Therefore, while adequate for many real-world scenarios, future data collection efforts may consider incorporating higher noise levels to test system performance in more challenging acoustic conditions.
+
+The 44.1 kHz sampling rate and 16-bit bit depth are commonly used in audio data collection, capturing the full range of human speech and providing adequate dynamic range. However, to improve the precision of data, increasing the sampling rate to 48 kHz could allow for a better representation of high-frequency noise, which may be present in more complex acoustic environments \cite{soundly, audicus}. Additionally, upgrading to 24-bit depth would enhance the dynamic range, allowing for more accurate handling of lower-level signals in noisy environments and thus improving speech recognition and enhancement models \cite{lexiehearing}.
+
+The dataset focuses exclusively on English, which may limit its use for developing multilingual ASR systems. Additionally, although it includes recordings in real-world noisy environments, these conditions are still somewhat controlled and may not fully capture the complexity of all real-world scenarios. The participant pool, though diverse, is limited to 50 individuals, which may not represent broader population demographics. Moreover, using consistent, high-quality recording equipment, while beneficial for audio clarity, could introduce a bias towards specific acoustic characteristics, potentially affecting the generalizability of ASR models. Finally, while the dataset's total duration of 50 hours is substantial, it may still be insufficient for training large-scale ASR models, necessitating additional data sources.
+\section*{SOURCE CODE AND SCRIPTS} 
+
+The scripts for calculating signal-to-noise ratios (SNR), segmenting audio files, and evaluating speech quality metrics are publicly accessible. These also include segmentation scripts that can trim recordings into smaller segments containing individual spoken words. These are available via GitHub and the repository link for scripts used in this dataset are available at: \url{https://github.com/ahmedajan/SNR_Calculation_For_VPQAD/tree/main}.
+
+
+\section*{ACKNOWLEDGEMENTS AND INTERESTS }
+Special thanks to Zahra Mahdavi for her help in data collection.
+
+A.A. and M.J.A.K. collected, curated and analyzed the data. A.A. wrote the manuscript. A.H. developed the software used in data collection. S.S. and M.H.I. reviewed the data collection, curation, and analysis. All authors reviewed the manuscript.
+
+This work is supported by the Center for Identification Technology Research and the National Science Foundation under Grant No. 1650503.
+
+The article authors have declared no conflicts of interest.
+
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

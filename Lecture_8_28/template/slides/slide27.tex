@@ -1,0 +1,22 @@
+% --- Slide 27 ---
+\begin{frame}{Focus on Relevant Information}
+
+\vspace{1ex}
+\small
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}l Y Y@{}}
+\toprule
+\textbf{Cue / Feature} & \textbf{Emphasizes (relevant)} & \textbf{Minimizes (irrelevant)} \\
+\midrule
+Vowel formants (F1--F3) & Phoneme identity; vocal-tract resonances & Background noise; non-essential pitch harmonics \\
+F0 contour (pitch) & Prosody, intonation, stress patterns & Fine spectral detail; channel coloration \\
+Cepstral shape (MFCCs) & Speaker-independent spectral envelope (content) & Pitch harmonics; loudness / recording-gain variation \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.6ex}
+\footnotesize Result: reduced nuisance variation $\Rightarrow$ models generalize better to new speakers, mics, and rooms.
+
+\end{frame}
+

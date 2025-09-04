@@ -1,0 +1,349 @@
+\documentclass{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{siunitx}
+\usetheme{Madrid}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+
+% ------------------------------------------------------------
+% Title information
+% ------------------------------------------------------------
+\title{Clarkson University Voice Quality Index (CUVQI)\\for Automated Speaker Recognition (ASR)}
+\subtitle{EE622 Advanced Biometrics}
+\author{Ajan Ahmed\\Project Proposal}
+\date{Clarkson University}
+
+\begin{document}
+
+% ------------------------------------------------------------
+% Title slide
+% ------------------------------------------------------------
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% ------------------------------------------------------------
+% Motivation
+% ------------------------------------------------------------
+\begin{frame}{Why Do We Need a Voice Quality Score?}
+\begin{itemize}
+  \item Recordings vary widely because of background noise, microphone quality, and speaker distance.
+  \item Low‑quality speech degrades automatic speaker‑recognition accuracy.
+  \item Fingerprint biometrics solved this with the \emph{Fingerprint Image Quality Index (NFIQ 2.0)}.
+  \item \textbf{CUVQI} brings the same “quality‑before‑matching” concept to voice.
+\end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------
+% Project goal
+% ------------------------------------------------------------
+\begin{frame}{Project Goal}
+\begin{itemize}
+  \item Output a \textbf{single score (0–100)} estimating match utility of any speech clip.
+  \item 0 = unusable, 100 = excellent.
+  \item Score is computed from objective acoustic measurements.
+  \item Down‑stream systems can \emph{reject}, \emph{warn}, or \emph{accept} based on the score.
+\end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------
+% Datasets slide
+% ------------------------------------------------------------
+\begin{frame}{Voice Datasets for Training and Testing}
+\footnotesize
+\textbf{Public Benchmarks}
+\begin{itemize}
+  \item VoxCeleb 1 \& 2 — speech in the wild from YouTube interviews.
+  \item Fisher English / CallHome — large telephone‑speech corpora.
+  \item CN‑Celeb — multilingual broadcast audio.
+\end{itemize}
+\textbf{In‑house Corpora}
+\begin{itemize}
+  \item \textbf{VPQAD}: Voice Pre‑processing and Quality Assessment Dataset (noisy and clean lab speech).
+  \item \textbf{ELAD‑SVDSR}: Extended‑Length Audio Dataset for Synthetic Voice Detection and Speaker Recognition.
+  \item \textbf{VSEA‑DC}
+\end{itemize}
+\normalsize
+\end{frame}
+
+% ------------------------------------------------------------
+% TikZ block diagram (auto-scaled)
+% ------------------------------------------------------------
+\begin{frame}[fragile]{CUVQI Methodology Pipeline}
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+    node distance=1.2cm and 1cm,
+    font=\footnotesize\sffamily,
+    stage/.style={
+      draw,
+      fill=gray!15,
+      rounded corners,
+      minimum height=1cm,
+      align=center
+    },
+    arr/.style={-Latex,thick}
+  ]
+  % Nodes
+  \node[stage] (raw)   {Raw\\Audio (.wav)};
+  \node[stage,right=of raw]  (prep) {Pre-processing\\\scriptsize Resample, VAD, Norm};
+  \node[stage,right=of prep]  (feat) {40-D Feature Vector};
+  \node[stage,right=of feat]  (rf)   {Random-Forest Regressor};
+  \node[stage,right=of rf]    (score){CUVQI\\0–100};
+
+  \node[stage,below=of feat]   (eer)  {Compute Utility\\\scriptsize FAR \& FRR $\to$ EER};
+
+  % Arrows
+  \draw[arr] (raw)  -- (prep);
+  \draw[arr] (prep) -- (feat);
+  \draw[arr] (feat) -- (rf);
+  \draw[arr] (rf)   -- (score);
+
+  \draw[arr] (feat) -- (eer) -- (rf);  % simple elbow legs
+
+\end{tikzpicture}%
+}
+\end{frame}
+
+
+
+
+
+
+
+
+
+
+% ------------------------------------------------------------
+% Step 2a – frame-level descriptors
+% ------------------------------------------------------------
+\begin{frame}[t]{Step 2a – Frame-Level Acoustic Coefficients (10 Feature Sets)}
+\footnotesize
+Core low-level descriptors ingested by modern speaker-recognition front-ends.
+\begin{itemize}
+  \item \textbf{Static MFCCs (13)} – Mel-frequency cepstral snapshot of each frame.
+  \item \textbf{Δ MFCCs (13)} – first-order time-derivative of MFCCs.
+  \item \textbf{ΔΔ MFCCs (13)} – acceleration of MFCCs.
+  \item \textbf{Log-Mel filter-bank energies (40)} – raw filter-bank outputs.
+  \item \textbf{Power-normalised cepstral coeffs.\,(PNCCs, 20)} – noise-robust variant.
+  \item \textbf{Perceptual linear prediction (PLP, 13)} – psycho-acoustic cepstra.
+  \item \textbf{Pitch contour $f_0[n]$} – fundamental frequency per frame.
+  \item \textbf{Short-term energy $E[n]$} – amplitude envelope.
+  \item \textbf{Voicing probability} – voiced / unvoiced decision for every frame.
+  \item \textbf{Spectral flux} – frame-to-frame spectral change rate.
+\end{itemize}
+\vspace{0.15cm}
+{\scriptsize These ten sets cover the dominant frame-level inputs for GMM-UBM, i-vector and x-vector systems.}\normalsize
+\end{frame}
+
+% ------------------------------------------------------------
+% Step 2b – segment-level embeddings & stats
+% ------------------------------------------------------------
+\begin{frame}[t]{Step 2b – Segment-Level Embeddings \& High-Order Statistics (10 Features)}
+\footnotesize
+Aggregated representations that back-end matchers consume.
+\begin{itemize}
+  \item \textbf{i-vector (400-D)} – total-variability speaker vector.
+  \item \textbf{x-vector (512-D)} – TDNN-based speaker embedding.
+  \item \textbf{ECAPA embedding (192-D)} – channel-attentive Res2Net variant.
+  \item \textbf{Mean of MFCCs} – first-order segment statistic.
+  \item \textbf{Variance of MFCCs} – second-order statistic.
+  \item \textbf{Skewness of MFCCs} – third-order statistic.
+  \item \textbf{Kurtosis of MFCCs} – fourth-order statistic.
+  \item \textbf{Within-segment voiced ratio} – proportion of speech frames.
+  \item \textbf{Cosine similarity to enrolment centroid} – closeness measure.
+  \item \textbf{Quality measure $Q\!-\!sum$} – entropy of frame posteriors.
+\end{itemize}
+\vspace{0.15cm}
+{\scriptsize Slides 2a + 2b list twenty widely used speaker-recognition features; further advanced cues (e.g.\ self-supervised SSL embeddings) will also be explored in CUVQI.}\normalsize
+\end{frame}
+
+
+
+
+% ------------------------------------------------------------
+% Step 2c – Quality cues (energy/noise/pitch)
+% ------------------------------------------------------------
+\begin{frame}[t]{Step 2c – Traditional Quality Cues (Energy, Noise, Pitch)}
+\footnotesize
+First 10 of the "top‑20" quality metrics used for pre‑screening.
+\begin{columns}[T]
+\column{0.48\textwidth}
+\textbf{Signal \& Noise}
+\begin{itemize}
+  \item Mean energy \& standard deviation
+  \item Signal‑to‑noise ratio (SNR)
+  \item Peak‑to‑average ratio
+  \item Zero‑crossing rate
+  \item Harmonic‑to‑noise ratio
+\end{itemize}
+\column{0.48\textwidth}
+\textbf{Pitch \& Timing}
+\begin{itemize}
+  \item Mean pitch $\overline{f_0}$
+  \item Pitch variance $\sigma_{f_0}$
+  \item Voiced‑frame count
+  \item Longest silent gap
+  \item Articulation rate
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% ------------------------------------------------------------
+% Step 2d – Quality cues (spectral/voice)
+% ------------------------------------------------------------
+\begin{frame}[t]{Step 2d – Traditional Quality Cues (Spectral \& Voice)}
+\footnotesize
+Remaining 10 quality metrics.
+\begin{columns}[T]
+\column{0.48\textwidth}
+\textbf{Spectrum Shape}
+\begin{itemize}
+  \item Mean spectral centroid
+  \item Centroid variation
+  \item Mean bandwidth
+  \item Bandwidth variation
+  \item Spectral roll‑off $f_{85}$
+\end{itemize}
+\column{0.48\textwidth}
+\textbf{Voice Quality}
+\begin{itemize}
+  \item Jitter
+  \item Shimmer
+  \item Mean formant $F_1$
+  \item Mean formant $F_2$
+  \item Average formant bandwidth
+\end{itemize}
+\end{columns}
+\vspace{0.1cm}
+{\scriptsize These 20 quality cues are widely used for fast pre‑checks; additional metrics (spectral flatness, modulation) will be explored.}\normalsize
+\end{frame}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% ------------------------------------------------------------
+% Step 3 – Ground-truth utility
+% ------------------------------------------------------------
+\begin{frame}{Step 3 – Compute the “True” Utility for Training}
+\begin{itemize}
+  \item For every evaluation clip build two score lists:
+    \begin{itemize}
+      \item \textbf{Genuine scores} $s_{\text{same}}$ (same-speaker pairs)
+      \item \textbf{Impostor scores} $s_{\text{diff}}$ (different-speaker pairs)
+    \end{itemize}
+  \item Sweep a decision threshold $\tau$ and compute
+    \[
+        \text{FAR}(\tau)=\frac{\#\{s_{\text{diff}} > \tau\}}{|s_{\text{diff}}|}
+        ,\qquad
+        \text{FRR}(\tau)=\frac{\#\{s_{\text{same}}\le \tau\}}{|s_{\text{same}}|}
+    \]
+  \item The \textbf{Equal-Error Rate (EER)} is the threshold where
+        $\text{FAR}(\tau)=\text{FRR}(\tau)$.
+  \item Utility label for learning: $u = 1 - \text{EER}$ \,(higher = better).
+\end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------
+% Step 4 – Learn mapping
+% ------------------------------------------------------------
+\begin{frame}{Step 4 – Train the Quality Predictor}
+\begin{itemize}
+  \item \textbf{Input}: tentative \textbf{40-value feature vector}; 
+        \textbf{Target}: utility label $u = 1-\text{EER}$.
+  \item \textbf{Model}: Random-Forest regressor (hundreds of decision trees aggregated).
+  \item \textbf{Training objective}: minimise the mean-squared error  
+        \[
+            \text{MSE}=\frac{1}{N}\sum_{i=1}^{N}\bigl(\hat{u}_i-u_i\bigr)^2 .
+        \]
+\end{itemize}
+\end{frame}
+
+
+% ------------------------------------------------------------
+% Step 5 – Scale to 0‑100 score
+% ------------------------------------------------------------
+\begin{frame}{Step 5 – Produce the CUVQI Score}
+\begin{itemize}
+  \item Scale prediction: $\text{CUVQI}=\lceil100\,\hat{u}\rceil$.
+  \item Guidelines:
+    \begin{itemize}
+      \item 0–39 Poor · re‑record
+      \item 40–59 Fair · caution
+      \item 60–79 Good · accept
+      \item 80–100 Excellent · accept confidently
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------
+% Evaluation
+% ------------------------------------------------------------
+\begin{frame}{Evaluation Plan}
+\begin{itemize}
+  \item Correlation between CUVQI and actual error rate.
+  \item Error‑by‑band analysis (Poor / Fair / Good / Excellent).
+  \item Robustness checks on unseen microphones, languages, and noises.
+\end{itemize}
+\end{frame}
+
+
+% ------------------------------------------------------------
+% Research Road-map Slide
+% ------------------------------------------------------------
+\begin{frame}{Research Road-map}
+\footnotesize
+\textbf{1. Correlate quality with recognition accuracy} \\
+\begin{itemize}
+  \item Model speaker-recognition error (EER, FAR, FRR) as a function of
+        \textbf{CUVQI} and embedding distance ($d_{\text{embed}}$).
+  \item Derive analytical curves: $\text{EER} = f(\text{CUVQI}, d_{\text{embed}})$.
+\end{itemize}
+
+\vspace{0.4em}
+\textbf{2. Identify the most influential features} \\
+\begin{itemize}
+  \item Use Random-Forest \emph{feature importance} and SHAP values to rank
+        the 40-dimensional cues.
+  \item Isolate which specific metrics (e.g.\ jitter, SNR, centroid variance)
+        drive recognition performance the most.
+\end{itemize}
+
+\vspace{0.4em}
+\textbf{3. Longitudinal child-voice biometrics} \\
+\begin{itemize}
+  \item Apply the same analysis to a multi-year child-speech dataset.
+  \item Compare feature stability and CUVQI–EER curves for children vs.\ adults.
+  \item Hypothesize why pitch-growth, vocal-tract change, and higher jitter
+        make child recognition less reliable—and how
+        quality-aware adaptation can help.
+\end{itemize}
+\end{frame}
+
+
+
+% ------------------------------------------------------------
+% Thank-You slide
+% ------------------------------------------------------------
+\begin{frame}
+  \centering
+  \vspace{1.5cm}
+  {\Huge Thank you!}\\[1em]
+  {\Large Questions?}
+\end{frame}
+
+
+\end{document}

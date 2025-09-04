@@ -1,0 +1,14 @@
+% --- Slide 26 ---
+\begin{frame}{Dimensionality Reduction in Features}
+\begin{itemize}
+  \item Raw FFT: hundreds of bins per frame (high-dimensional).
+  \item MFCC: ~13–39 values per frame → huge compression.
+  \item Learned embeddings: 128–512 values per utterance.
+  \item Reducing size makes ML training faster, more robust, and less data-hungry.
+\end{itemize}
+
+\vspace{3ex}
+\begin{center}
+  \includegraphics[width=0.75\linewidth]{resources/feature_dimensionality_no_lpc.png}
+\end{center}
+\end{frame}

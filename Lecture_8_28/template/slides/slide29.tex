@@ -1,0 +1,21 @@
+% --- Slide 29 ---
+\begin{frame}{Applications of Features}
+
+\vspace{1ex}
+\small
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}l Y Y@{}}
+\toprule
+\textbf{Application} & \textbf{Typical features / models} & \textbf{Notes} \\
+\midrule
+Speech recognition & MFCC (13/39) or log-Mel; encoder–decoder/CTC Transformers; self-supervised embeddings (wav2vec 2.0, HuBERT) & Phoneme/word decoding; robustness improves with augmentation \\
+Speaker identification & x-vectors / ECAPA-TDNN embeddings; i-vectors (legacy); pitch + formants (baseline) & Verification (1:1) and identification (1:N); apply channel/domain compensation \\
+Emotion detection & F0 contour, energy, prosody features; spectral features; learned embeddings + temporal models & Labels are noisy; benefits from speaker normalization and context \\
+Speech enhancement & STFT or Mel spectral features; mask-estimation DNNs; spectral subtraction (baseline) & Denoising/dereverberation as front-end for ASR/telephony \\
+Forensics & Multi-feature: F0 stats, formants, MFCCs; i-/x-vectors & Protocol-driven comparisons; sensitive to recording conditions \\
+\bottomrule
+\end{tabularx}
+
+\end{frame}
+

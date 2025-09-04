@@ -1,0 +1,23 @@
+% --- Slide 24 ---
+\begin{frame}{Comparing Features}
+
+\vspace{1ex}
+\small
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}l Y c Y Y@{}}
+\toprule
+\textbf{Feature} & \textbf{What it captures} & \textbf{Size} & \textbf{Pros} & \textbf{Common uses} \\
+\midrule
+Pitch (F0) & Intonation, prosody, speaker traits & 1/frame &
+Interpretable, low-dim & Emotion, prosody, speaker ID \\
+Formants (F1--F3) & Vowel quality, timbre & 2--3/frame &
+Linguistically meaningful & Vowel ID, articulation, speaker analysis \\
+MFCCs & Spectral envelope (perceptual scale) & 13 ($\to$ 39 w/ $\Delta$, $\Delta\Delta$) &
+Compact, robust & ASR, keyword spotting, general features \\
+Embeddings & Learned high-level cues (phonetic context, timbre, prosody) & 128--512/utt. &
+Powerful, context-rich & Speaker ID (x-vectors), ASR pretraining \\
+\bottomrule
+\end{tabularx}
+
+\end{frame}

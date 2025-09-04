@@ -1,0 +1,14 @@
+% --- Slide 15 ---
+\begin{frame}{Mel Scale and Mel Spectrogram}
+\begin{itemize}
+  \item Human pitch perception is nonlinear — more sensitive at low frequencies.
+  \item Mel scale warps frequencies so equal steps sound equally spaced.
+  \item Mel spectrogram: FFT bins grouped into mel bands (40–80 typical).
+  \item Usually log-scaled → \textbf{log-mel spectrogram}, common in ML.
+  \item Captures perceptually important info while reducing data size.
+\end{itemize}
+ \vspace{3ex}
+\begin{center}
+  \includegraphics[width=0.95\linewidth]{resources/mel_spectrogram.png}
+\end{center}
+\end{frame}

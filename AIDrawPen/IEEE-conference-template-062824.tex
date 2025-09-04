@@ -1,0 +1,204 @@
+\documentclass[conference]{IEEEtran}
+\bibliographystyle{IEEEtran}
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+%Template version as of 6/27/2024
+
+\usepackage{graphicx} % Include this in the preamble
+\usepackage{subcaption} % Include this in the preamble
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\begin{document}
+
+\title{AIDrawPen: An AI-Powered Gesture-Based Drawing Tool for Pediatric Rehabilitation\\
+}
+
+\author{\IEEEauthorblockN{Leonel Akanji Akanji}
+\IEEEauthorblockA{\textit{Dept. of ECE} \\
+\textit{Clarkson University}\\
+Potsdam, USA \\
+akanjil@clarkson.edu}
+\and
+\IEEEauthorblockN{Ajan Ahmed}
+\IEEEauthorblockA{\textit{Dept. of ECE} \\
+\textit{Clarkson University}\\
+Potsdam, USA \\
+aahmed@clarkson.edu}
+\and
+\IEEEauthorblockN{Masudul H. Imtiaz}
+\IEEEauthorblockA{\textit{Dept. of ECE} \\
+\textit{Clarkson University}\\
+Potsdam, USA \\
+mimtiaz@clarkson.edu}
+}
+
+\maketitle
+
+\begin{abstract}
+Children with developmental disorders, such as ADHD, Autism Spectrum Disorder (ASD), and Developmental Coordination Disorder (DCD), often face challenges with fine motor skills, affecting their daily activities and overall quality of life. Existing rehabilitation tools are often expensive, complex, and lack engaging features. This study presents AIDrawPen, an AI-powered, low-cost, wireless gesture-based drawing tool designed to support pediatric rehabilitation. Powered by a coin-cell battery, a custom PCB, a BLE Microcontroller (EFR32MG32), and an Inertial Measurement Unit (IMU), the tool enhances motor and cognitive skills through tailored exercises and real-time feedback. A custom deep learning model interprets drawing gestures and provides immediate guidance. Embedded sensors process data directly on the device, while a companion mobile app offers features like progress tracking, personalized exercises, and real-time feedback to make therapy interactive and effective. With a gesture recognition accuracy exceeding 95\%, AIDrawPen demonstrates its potential as a transformative therapeutic tool, combining accessibility, personalization, and open-source collaboration to revolutionize pediatric rehabilitation.
+\end{abstract}
+
+\begin{IEEEkeywords}
+BLE, Edge Computing, CNN, Fine Motor Skills, IMU, Rehabilitation, Real-Time Feedback.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Rehabilitation technologies have experienced remarkable progress in recent years, driven by the integration of artificial intelligence (AI) and interactive tools aimed at enhancing therapy outcomes. Traditional methods \cite{vanderFels2015, Lee2016, Ku2020, Zaragas2023} in rehabilitation often rely on repetitive tasks and manual supervision, which, while effective to some degree, may fail to sustain user engagement over extended periods. This challenge is particularly significant in pediatric rehabilitation for children with developmental disorders such as ADHD, Autism Spectrum Disorder (ASD), and Developmental Coordination Disorder (DCD), where maintaining motivation and ensuring active participation are paramount. Emerging technological solutions \cite{Tsur2024, Gonzalez2021, Lv2024, Meuser2024}, including robotic systems, virtual reality, and mobile applications, have attempted to mitigate these issues by introducing gamified and adaptive elements. However, such systems often rely on centralized processing, requiring cloud connectivity and substantial computational resources, which can introduce latency, raise privacy concerns, and limit portability. Moreover, these systems frequently lack personalization, and their engagement mechanisms may struggle to sustain long-term use \cite{Kaelin2021, Sharma2024}. There is a growing demand for affordable, responsive, and engaging rehabilitation tools that can function independently of cloud infrastructures while delivering personalized therapy. \textit{AIDrawPen} addresses these challenges by leveraging AI and edge computing to develop an innovative, portable, and cost-effective rehabilitation tool tailored for children.
+
+Edge computing is a transformative paradigm where data processing occurs directly on the device, reducing dependency on centralized cloud infrastructures \cite{Meuser2024, IBM2024, Rancea2024, Gill2025, Costa2021, Yeung2024}. This approach minimizes latency, enhances privacy, and enables real-time feedback, making it particularly advantageous for applications requiring immediate responses, such as pediatric rehabilitation. The \textit{AIDrawPen} incorporates edge computing by implementing a lightweight AI model on an ARM Cortex-M microcontroller, allowing real-time recognition and processing of drawing gestures. This enables children to receive immediate feedback during rehabilitation exercises. By eliminating reliance on cloud-based systems, \textit{AIDrawPen} ensures seamless therapy sessions while enhancing data security—an essential factor in pediatric applications \cite{Gill2025}. Additionally, the edge computing framework reduces energy consumption, enabling prolonged device usage and portability, crucial for clinical and home-based therapy environments \cite{Alajlan2022}.
+
+While advancements in edge AI have shown promise, existing systems often face challenges in balancing computational efficiency with performance. For instance, pediatric neurorehabilitation systems may lack adaptability or experience high energy demands \cite{Tsur2024}. \textit{AIDrawPen} addresses these limitations by deploying optimized machine learning models designed for resource-constrained environments, ensuring fast gesture recognition and real-time feedback without compromising accuracy. This overcomes the limitations of cloud-based systems, where latency and privacy concerns can hinder therapy outcomes \cite{Meuser2024}. Moreover, through gamified exercises and adaptive challenges, \textit{AIDrawPen} fosters sustained user engagement, a critical component for successful pediatric therapy \cite{Barua2022}.
+
+The integration of edge computing and AI within the \textit{AIDrawPen} introduces a groundbreaking solution to address the limitations of traditional rehabilitation technologies. It provides a highly interactive and personalized therapeutic experience, engaging children while promoting motor and cognitive skill development. By combining real-time gesture recognition with gamified and adaptive tasks, \textit{AIDrawPen} transforms rehabilitation into an enjoyable and effective process. Leveraging the power of edge computing and insights from previous technological challenges, this innovative tool establishes a new standard for accessibility, efficiency, and engagement in pediatric therapy.
+
+\begin{figure*}[t!] % Use figure* for full-page width
+\centering
+\includegraphics[width=\textwidth]{Model - horizontal - Copy.png} % Use \textwidth for full width
+\caption{AIDrawPen Model CNN architecture}
+\label{fig:AIDrawPen_Model_CNN_architecture}
+\end{figure*}
+
+\section{Methodology}
+The project's resources, including firmware, AI model, and app design, are available at the project's GitHub repository: https://github.com/Ijnaka22len/AIDrawPen. The AIDrawPen system was developed with a multidisciplinary approach, combining expertise in mobile application development, firmware engineering, data science, mechanical design, and PCB layout. Each component was meticulously designed to ensure seamless integration, delivering an innovative solution for pediatric rehabilitation. Below, the methodology for each aspect of the system is detailed.
+
+\subsection{Software Development}\label{AA}
+The development of the \textit{AIDrawPen} software involved creating both the mobile application and the device firmware, ensuring seamless functionality and communication between the components. The mobile application was developed using the Flutter SDK, chosen for its cross-platform compatibility, enabling a unified codebase for Android and iOS platforms. This approach significantly reduced development time and ensured consistency across devices. Flutter's extensive library of pre-built widgets and its capability to deliver high-performance user interfaces were instrumental in designing an engaging and responsive app tailored for children. Furthermore, Flutter's support for seamless integration with Bluetooth Low Energy (BLE) libraries facilitated robust, low-power communication between the app and the \textit{AIDrawPen} device.
+
+The device firmware, written in C/C++ and utilizing the ARM CMSIS-DSP library, processes sensor data from the accelerometer and gyroscope to enable gesture recognition. The EFR32MG24 ARM Cortex-M microcontroller was selected for its excellent support for BLE, low power consumption, and ability to perform lightweight AI model (TinyML) inference directly on the device \cite{Alajlan2022, Ghorpade2024, Chaudhari2024, Jadhav2024, SiliconLabs2024}. Its hardware acceleration features, ample memory resources, and energy efficiency make it ideal for running real-time gesture recognition models without compromising battery life. Moreover, its native support for TensorFlow Lite Micro enabled the seamless deployment of trained CNN models, ensuring efficient on-device processing \cite{Lv2024, Gill2025, Zhu2022, Zaidi2022}.
+
+The firmware was designed with a modular architecture to ensure scalability and ease of updates, allowing the device to adapt to new exercises and functionalities. Robust error-handling mechanisms were implemented to guarantee reliable operation during extended use. Together, the mobile application and firmware provide a cohesive, responsive, and user-friendly experience, positioning the \textit{AIDrawPen} as an effective tool for pediatric rehabilitation.
+
+\subsection{Data Collection}
+Data collection for the \textit{AIDrawPen} project was conducted using a systematic approach to ensure the robustness and accuracy of the dataset. A dedicated, publicly available firmware \cite{Akanji2024} was developed in Simplicity Studio, designed to facilitate efficient and streamlined data acquisition directly from the Inertial Measurement Unit (IMU). This specialized firmware, running on the EFR32xG24 microcontroller, enabled the logging of accelerometer data in the x, y, and z domains to a text file on a local computer using a \texttt{-,-,-} delimiter format. Compared to traditional methods \cite{Jain2024, SensiML2024}, this approach significantly reduced complexity, cost, and time constraints typically associated with conventional data collection techniques \cite{vanderFels2015, Lee2016}.
+
+The IMU data was gathered through predefined exercises where participants were tasked with drawing specific shapes, such as V, L, 8, W, and squares. Each shape was repeated 60 times by every participant to ensure both data consistency and diversity. A total of 20 participants from various age groups and skill levels contributed to the dataset. This diverse participant pool was essential in ensuring that the trained model could generalize effectively across different users and scenarios. The data collection sessions were structured to simulate real-world usage conditions, ensuring that the dataset was both realistic and representative.
+
+This method of data acquisition highlights the importance of simplicity and efficiency in IMU-based projects, particularly for TinyML applications, where lightweight and streamlined methodologies are crucial. By leveraging the advanced capabilities of the EFR32xG24 microcontroller and adopting a structured yet efficient data collection framework, the \textit{AIDrawPen} project ensured the creation of a high-quality dataset suitable for training its machine learning models.
+
+\subsection{Data Processing and Classifier}
+The collected IMU data was preprocessed and structured to train a lightweight convolutional neural network (CNN) for gesture recognition. Raw accelerometer data, comprising values along the x, y, and z axes, was initially cleaned using low-pass filtering techniques to remove noise, as shown in figure figure ~\ref{fig:cnn_results_4 samples}. The data was then segmented into fixed-size windows of 128 time steps, ensuring each window captured sufficient temporal information to represent a gesture accurately.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=9.5cm]{lDataPlot (1).png} 
+\caption{4 samples of collected data for a square-shape.}
+\label{fig:cnn_results_4 samples}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\caption{Summary of AIDrawPen CNN Model Architecture}
+\label{tab:cnn_model_architecture}
+\begin{tabular}{|p{1.5cm}|p{2.5cm}|p{2.5cm}|}
+\hline
+\textbf{Layer Type} & \textbf{Parameters}                                   & \textbf{Output Shape} \\ \hline
+Input               & Input Shape: (128, 3, 1)                             & (128, 3, 1)           \\ \hline
+Conv2D              & Filters: 8, Kernel Size: (4, 3), Padding: same       & (64, 128, 3, 8)       \\ \hline
+MaxPooling2D        & Pool Size: (3, 3)                                    & (64, 128/3, 1, 8)     \\ \hline
+Dropout             & Rate: 0.1                                            & (64, 128/3, 1, 8)     \\ \hline
+Conv2D              & Filters: 16, Kernel Size: (4, 1), Padding: same      & (64, 128/9, 1, 16)    \\ \hline
+MaxPooling2D        & Pool Size: (3, 1), Padding: same                     & (64, 128/9, 1, 16)    \\ \hline
+Dropout             & Rate: 0.1                                            & (64, 128/9, 1, 16)    \\ \hline
+Flatten             & -                                                    & (64, 128/9 * 16)      \\ \hline
+Dense               & Layers: 16                                           & (64, 16)              \\ \hline
+Dropout             & Rate: 0.1                                            & (64, 16)              \\ \hline
+Dense               & Layers: 4                                            & (64, 4)               \\ \hline
+\end{tabular}
+\end{table}
+
+To design the CNN model, a systematic architecture was developed to balance computational efficiency with recognition accuracy, making it suitable for deployment on the ARM Cortex-M microcontroller. The architecture, summarized in Table~1, began with an Input Layer configured for preprocessed data with dimensions (128, 3, 1), representing temporal IMU readings. The first Conv2D layer, equipped with 8 filters of kernel size (4, 3) and a ``same" padding scheme, captured low-level features such as motion transitions in the accelerometer data. This was followed by a MaxPooling2D layer with a pool size of (3, 3) to reduce spatial dimensions and computational complexity. A Dropout layer with a rate of 0.1 was incorporated to mitigate overfitting. A second Conv2D layer, using 16 filters with a kernel size of (4, 1), refined feature extraction by identifying more complex patterns in the motion data. Another MaxPooling2D layer with a pool size of (3, 1) further reduced dimensions while maintaining computational efficiency. A second Dropout layer was added to enhance model generalization during training. The extracted features were then Flattened into a one-dimensional vector, which was passed through a Dense layer with 16 units and a ReLU activation function to learn higher-level data representations. Finally, a Dropout layer (rate 0.1) preceded the output Dense layer with 4 units and a softmax activation function, classifying gestures into one of five categories: W, L, 8, square, or negative.
+
+
+
+
+To optimize the model for edge deployment, it was trained using the Adam optimizer and sparse categorical cross-entropy as the loss function. Early stopping was employed to prevent overfitting, and the model's weights were quantized using TensorFlow Lite to reduce its size, ensuring compatibility with the EFR32MG24 ARM Cortex-M microcontroller, which has a limited flash memory of 1532kB \cite{Jain2024}. Quantization is a vital step for deploying AI models on edge devices, as it reduces memory usage and computational demands while maintaining acceptable accuracy. This optimization allowed the CNN to perform efficient real-time inference, ensuring the low latency and responsiveness required for interactive pediatric rehabilitation applications. The final CNN architecture figure ~\ref{fig:AIDrawPen_Model_CNN_architecture} provided an optimized solution capable of efficiently recognizing user gestures, meeting the constraints of edge computing hardware while delivering seamless real-time performance for pediatric rehabilitation.
+
+
+
+
+\subsection{Mechanical and Electronic Design}
+The mechanical and electronic design of the \textit{AIDrawPen} prioritized ergonomics, durability, and compactness. The pen's form factor was specifically tailored for children, featuring a lightweight, comfortable grip to minimize fatigue during extended use \cite{Tsur2024}. Durable materials were chosen to withstand daily handling, ensuring long-term usability. The internal structure was carefully optimized to securely house the electronic components while maintaining the overall compactness of the device, as illustrated in figure ~\ref{fig:design}a.
+
+\begin{figure}[h!]
+\centering
+% Subfigure a
+\begin{subfigure}[b]{0.4\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{mechanical (2).png} % Replace with the path to your image for 4 samples
+    \caption{Mechanical Design of AIDrawPen}
+\end{subfigure}
+% Subfigure b
+\begin{subfigure}[b]{0.45\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{AIDrawPen_PCB_2D.png} % Replace with the path to your image for confusion matrix
+    \caption{PCB Design of AIDrawPen}
+\end{subfigure}
+
+\vspace{0.5cm} % Space between rows
+% Subfigure c
+\begin{subfigure}[b]{0.45\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{custom_flex_PCB_design.png} % Replace with the path to your image for model accuracy
+    \caption{Flexible PCB design of AIDrawPen}
+\end{subfigure}
+
+\caption{AIDrawPen Design Methodology}
+\label{fig:design}
+\end{figure}
+
+The printed circuit board (PCB) design as shown in figure ~\ref{fig:design}b and figure ~\ref{fig:design}c emphasized energy efficiency and reliability. A flexible PCB was utilized to enhance durability and efficiently use the limited space available in the pen's compact design. Flexible PCBs are particularly advantageous for applications subject to frequent handling and dynamic mechanical stresses, as they enable better component integration while preserving structural integrity \cite{Gill2025}. The PCB integrates an EFR32MG24 ARM Cortex-M microcontroller, a Bluetooth module, and a motion sensor within a minimal footprint. Special attention was paid to trace routing and component placement to reduce electromagnetic interference and optimize signal integrity \cite{Zaidi2022}. The power management circuitry was designed to maximize battery life while maintaining consistent performance. Multi-layer PCB technology was employed to achieve the compact form factor essential for the pen's design \cite{Gill2025}.
+
+
+\subsection{Animation}
+
+The PCB integrates an EFR32MG24 ARM Cortex-M microcontroller, a Bluetooth module, and a motion sensor within a compact footprint. Special attention was devoted to trace routing and component placement to minimize electromagnetic interference and ensure optimal signal integrity \cite{Zaidi2022}. The power management circuitry was designed to maximize battery efficiency while maintaining consistent device performance. Additionally, multi-layer PCB technology was employed to achieve the compact form factor essential for the pen’s design \cite{Gill2025}.
+
+
+\section{Usage and Applications}
+The \textit{AIDrawPen} is specifically designed for pediatric rehabilitation, aiming to enhance motor skills and cognitive abilities in children with developmental disorders such as Autism Spectrum Disorder (ASD), Attention Deficit Hyperactivity Disorder (ADHD), and Developmental Coordination Disorder (DCD) \cite{Tsur2024, Gonzalez2021, Lv2024, Meuser2024, Gill2025}. By integrating real-time gesture recognition with gamified exercises, the device engages children in interactive therapy sessions that are both enjoyable and effective. The \textit{AIDrawPen} is suitable for use in clinical settings, therapy centers, and home environments, providing a portable and accessible solution for consistent practice \cite{Tsur2024}. Its ability to deliver immediate feedback through the companion mobile application enables therapists and parents to monitor progress and customize exercises to meet individual needs. In addition to rehabilitation, the \textit{AIDrawPen} can serve as an educational tool to enhance fine motor skills and improve hand-eye coordination in children, demonstrating its versatility across various applications \cite{Lv2024, Gill2025}.
+
+\section{Results and Discussion}
+The results of the \textit{AIDrawPen} system demonstrated its effectiveness in achieving accurate and responsive gesture recognition, making it an ideal solution for pediatric rehabilitation. Using a dataset of 1416 training samples and 476 testing samples, the CNN model achieved a training accuracy of 90.56\% and a validation accuracy of 95.54\%,as shown in figure ~\ref{fig:Model accuracy}. Minimal misclassifications were observed, as illustrated in the confusion matrix figure ~\ref{fig:Confusion matrix}, highlighting the robustness of the model in recognizing various gestures, including V, L, 8, W, and square shapes, across a diverse user base. 
+\begin{figure}[h!]
+\centering
+\includegraphics[width=8cm]{confusion_matrix_plot.png} 
+\caption{Confusion matrix from tested data on the CNN model.}
+\label{fig:Confusion matrix}
+\end{figure}
+
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=8cm]{history_plot.png} 
+\caption{Model accuracy and loss Plot.}
+\label{fig:Model accuracy}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{image.png}
+    \caption{a. Home page of the AIDrawPen mobile application. b. Interactive screen with mobile and firmware secure BLE communication. c. Lists of all exercises completed by a test user. d. immediate and cumulative progress update.}
+    \label{fig:enter-label}
+\end{figure}
+
+The quantized model, deployed on the ARM Cortex-M microcontroller, operated efficiently, demonstrating low latency and minimal resource consumption, meeting the stringent demands of edge computing applications. Real-world trials further validated the system, with the device consistently providing immediate feedback via the mobile app, enhancing user engagement and enabling therapists to effectively monitor progress as shown in figure ~\ref{fig:enter-label}. The gamified exercises were particularly successful in maintaining children's interest and participation. 
+
+Overall, the integration of real-time gesture recognition, lightweight hardware design, and interactive animations emphasizes the potential of the \textit{AIDrawPen} as an accessible and impactful tool for enhancing motor and cognitive skills in children with developmental challenges.
+
+\section{Conclusion and Future Work}
+The \textit{AIDrawPen} system represents a significant advancement in pediatric rehabilitation by integrating edge computing, artificial intelligence, and user-centric design. The device's capability to recognize gestures with high accuracy and provide immediate feedback highlights its potential to enhance motor and cognitive skills in children with developmental challenges. By utilizing a lightweight convolutional neural network (CNN) optimized for deployment on an ARM Cortex-M microcontroller, the system delivers real-time performance with low power consumption and high reliability. The inclusion of gamified exercises and interactive animations ensures sustained user engagement, making therapy sessions both effective and enjoyable. Furthermore, the portability and affordability of the \textit{AIDrawPen} make it a scalable solution for use across clinical, educational, and home settings. This project underscores the value of leveraging cutting-edge technology to address critical needs in rehabilitation, paving the way for future innovations in assistive devices tailored for diverse user populations.
+
+Although the \textit{AIDrawPen} has not yet been deployed in clinical settings, it presents a promising solution to address existing gaps in pediatric rehabilitation tools. With its affordability, accessibility, and focus on engagement, the device has the potential to bridge the gap between effective therapy and sustained participation necessary for long-term progress. Once fully developed and made available for children, the \textit{AIDrawPen} could become a widely adopted tool that empowers children to actively participate in their rehabilitation, enhancing their physical, cognitive, and emotional well-being. The open-source nature of the project fosters collaboration within the research community, creating opportunities for future advancements that can broaden the scope of pediatric rehabilitation technologies. As technological innovations continue to evolve, the \textit{AIDrawPen} could establish a new standard in therapeutic solutions, prioritizing accessibility, personalization, and enjoyment in pediatric rehabilitation.
+
+
+\bibliography{Ref.bib}
+
+\end{document}

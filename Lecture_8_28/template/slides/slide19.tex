@@ -1,0 +1,14 @@
+% --- Slide 19 ---
+\begin{frame}{Mel-Frequency Cepstral Coefficients (MFCCs) – Step 1}
+\begin{itemize}
+  \item MFCCs capture the spectral envelope of speech on a perceptual scale.
+  \item Step 1: Compute power spectrum using FFT.
+  \item Step 2: Pass through a mel-scaled filterbank.
+  \item Mel scale places more filters at low frequencies, fewer at high.
+  \item Mimics human hearing sensitivity.
+\end{itemize}
+ \vspace{3ex}
+\begin{center}
+  \includegraphics[width=0.9\linewidth]{resources/mfcc_step1_fft_mel_overlay.png}
+\end{center}
+\end{frame}

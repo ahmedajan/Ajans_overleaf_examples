@@ -1,0 +1,22 @@
+% --- Slide 28 ---
+\begin{frame}{Classic vs. Modern Features}
+
+\vspace{1ex}
+\small
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}l Y Y@{}}
+\toprule
+\textbf{Aspect} & \textbf{Classic (MFCC, formants, pitch)} & \textbf{Modern (x-vectors, wav2vec, HuBERT)} \\
+\midrule
+Examples & MFCC, F1--F3 (formants), F0 (pitch) & x-vectors, wav2vec 2.0, HuBERT embeddings \\
+Strengths & Simple, interpretable, low-dimensional; efficient on small data & Data-driven, rich context; higher accuracy with sufficient data \\
+Requirements & Minimal compute; modest data & GPU/TPU; large pretraining corpora \\
+Dimensionality & \(\sim\)1--39 per frame (compact) & \(\sim\)128--512 per utterance/frame (model-dependent) \\
+Typical uses & Education, on-device, lightweight/legacy ASR, quick baselines & SOTA ASR, speaker ID, transfer learning, robust downstream tasks \\
+Trade-offs & Limited capacity; may miss long-range context & Heavier compute; less interpretable \\
+\bottomrule
+\end{tabularx}
+
+\end{frame}
+

@@ -1,0 +1,107 @@
+% CLARKSON UNIVERSITY beamer template (modular)
+
+\documentclass[8pt]{beamer} % base 8pt; we still force exact sizes below
+\usetheme{Madrid}
+
+% --- Fonts: text = TeX Gyre Pagella, math = mathpazo ---
+\usefonttheme{serif}
+\usepackage{mathpazo}   % Palatino-style math
+\usepackage{tgpagella}  % Palatino text to match
+\linespread{1.05}
+
+% --- Packages ---
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{siunitx}
+\usepackage{array,booktabs,tabularx}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X} % ragged-right, auto-wrap
+
+
+\usepackage{tipa}
+\usepackage{listings}
+
+% Bibliography (small)
+\usepackage[backend=biber,style=numeric,citestyle=ieee]{biblatex}
+\renewcommand*{\bibfont}{\tiny}    % size of bibliography entries
+\setlength{\bibitemsep}{0pt}       % tight spacing between entries
+\addbibresource{references.bib}
+
+% Clarkson theme (colors, etc.)
+\usepackage{Clarkson}
+
+% --- Typography sizes ---
+% Title on title slide: 10pt
+\setbeamerfont{title}{size*={10pt}{12pt},series=\bfseries}
+% Frame titles: 9pt
+\setbeamerfont{frametitle}{size*={9pt}{11pt},series=\bfseries}
+% Body text: 8pt
+\setbeamerfont{normal text}{size*={8pt}{10pt}}
+% Keep related elements consistent
+\setbeamerfont{subtitle}{size*={9pt}{11pt}}
+\setbeamerfont{framesubtitle}{size*={8pt}{10pt}}
+\setbeamerfont{block title}{size*={9pt}{11pt},series=\bfseries}
+\setbeamerfont{block body}{size*={8pt}{10pt}}
+\setbeamerfont{itemize/enumerate body}{size*={8pt}{10pt}}
+\setbeamerfont{itemize/enumerate subbody}{size*={8pt}{10pt}}
+\setbeamerfont{caption}{size*={7.5pt}{9.5pt}}
+\setbeamerfont{footnote}{size*={7pt}{8.5pt}}
+
+% --- One-time ToC control (define BEFORE AtBeginSection) ---
+\newif\iffirsttoc
+\firsttoctrue
+
+% ToC shown only once (before first section), clickable, no greying
+\AtBeginSection[]{
+  \iffirsttoc
+    \begin{frame}<beamer>
+      \frametitle{Table of contents}
+      \tableofcontents[
+        sectionstyle=show/show,
+        subsectionstyle=show/show/show
+      ]
+    \end{frame}
+    \firsttocfalse
+  \fi
+}
+
+% --- Metadata ---
+\author[Ajan Ahmed and Masudul Imtiaz]{Ajan Ahmed and Masudul Imtiaz}
+\title[Clarkson University]{Audio Signal Fundamentals and Characteristic Speech Feature}
+\titlegraphic{\includegraphics[width=3cm]{template/resources/clarkson_logo.png}}
+\date{August 28, 2025}
+
+
+
+
+\begin{document}
+
+\input{slides/slide1.tex}
+\input{slides/slide3.tex}
+\input{slides/slide4.tex}
+\input{slides/slide5.tex}
+\input{slides/slide6.tex}
+\input{slides/slide7.tex}
+\input{slides/slide9.tex}
+\input{slides/slide10.tex}
+\input{slides/slide11.tex}
+\input{slides/slide12.tex}
+\input{slides/slide13.tex}
+\input{slides/slide14.tex}
+\input{slides/slide15.tex}
+\input{slides/slide16.tex}
+\input{slides/slide17.tex}
+\input{slides/slide18.tex}
+\input{slides/slide19.tex}
+\input{slides/slide21.tex}
+\input{slides/slide23.tex}
+\input{slides/slide24.tex}
+\input{slides/slide25.tex}
+\input{slides/slide26.tex}
+\input{slides/slide27.tex}
+\input{slides/slide28.tex}
+\input{slides/slide29.tex}
+\input{slides/slide34.tex}
+\input{slides/slide35.tex}
+\input{slides/slide36.tex}
+
+\end{document}
